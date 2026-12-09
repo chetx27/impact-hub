@@ -27,13 +27,12 @@ const state = {
 function navigate(page) {
   document.querySelectorAll(".page").forEach(section => section.classList.toggle("active", section.id === `page-${page}`));
   document.querySelectorAll(".nav-item").forEach(button => button.classList.toggle("active", button.dataset.page === page));
-  const names = { overview:"Overview", assessment:"Symptom Assessment", energy:"Clean Energy", information:"Healthcare Information", about:"About" };
+  const names = { overview:"Overview", assessment:"Symptom Assessment", care:"Find Nearby Care", information:"Healthcare Information", about:"About" };
   document.getElementById("breadcrumbCurrent").textContent = names[page];
   document.getElementById("breadcrumbParent").textContent = page === "overview" ? "Home" : "Information";
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("menuButton").setAttribute("aria-expanded","false");
   window.scrollTo({top:0, behavior:"smooth"});
-  if (page === "energy") requestAnimationFrame(drawEnergyChart);
 }
 
 document.querySelectorAll("[data-page]").forEach(button => button.addEventListener("click", () => navigate(button.dataset.page)));
@@ -360,7 +359,7 @@ function renderResult(category,title,explanation,why,nextSteps) {
     <div class="result-body">
       <section class="result-section"><h3>Why this guidance was shown</h3><p>${escapeText(why)}</p></section>
       <section class="result-section"><h3>Symptom summary</h3><div class="symptom-summary-grid">${summaryRows}</div></section>
-      <section class="result-section"><h3>What to do next</h3><ul>${nextSteps.map(item => `<li>${item}</li>`).join("")}</ul></section>
+      <section class="result-section"><h3>What to do next</h3><ul>${nextSteps.map(item => `<li>${item}</li>`).join("")}</ul>${category === "consultation" ? '<button type="button" class="secondary-button result-care-button" id="findCareFromResult">Find nearby care</button>' : ""}</section>
       <section class="result-section"><h3>Prepare for a consultation</h3><pre class="consultation-summary" id="consultationSummary">${escapeText(consultationText)}</pre><div class="result-actions"><button type="button" class="primary-button" id="copySummary">Copy summary</button><button type="button" class="secondary-button" id="printSummary">Print summary</button></div></section>
       <section class="result-section"><p class="result-disclaimer">This application provides preliminary educational guidance only. It does not diagnose medical conditions, replace professional medical advice or prescribe treatment.</p></section>
     </div>`;
@@ -378,6 +377,7 @@ function renderResult(category,title,explanation,why,nextSteps) {
     }
   });
   document.getElementById("printSummary").addEventListener("click", () => window.print());
+  document.getElementById("findCareFromResult")?.addEventListener("click", () => navigate("care"));
   panel.setAttribute("tabindex","-1");
   panel.focus();
 }
@@ -404,54 +404,63 @@ document.getElementById("resetAssessmentTop").addEventListener("click", resetAss
 
 initSymptomControls();
 
-/* Clean energy module retained, with the same clinical app visual language. */
-const energyData = {
-  solar:{name:"Solar",color:"#df9d43",generation:[7.8,8.3,8.9,9.4,9.8,10.2,10.7,10.5,9.9,9.2,8.6,8.1],jobs:1010,co2Factor:.44,careers:["Solar panel technicians","PV system designers"]},
-  wind:{name:"Wind",color:"#3972a8",generation:[6.2,6.5,6.8,7.1,7.4,7.7,7.9,8.0,7.6,7.2,6.8,6.5],jobs:760,co2Factor:.43,careers:["Wind turbine technicians","Renewable engineers"]},
-  hydro:{name:"Hydro",color:"#267b75",generation:[6.8,7.0,7.1,7.2,7.5,7.8,8.1,8.3,8.0,7.7,7.4,7.2],jobs:640,co2Factor:.46,careers:["Plant operators","Hydrology specialists"]}
-};
-const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-let selectedSector="all";
-const sum = values => values.reduce((total,value)=>total+value,0);
-function activeSectors(){return selectedSector==="all"?Object.keys(energyData):[selectedSector];}
-document.querySelectorAll(".sector-filter button").forEach(button=>button.addEventListener("click",()=>{
-  selectedSector=button.dataset.sector;
-  document.querySelectorAll(".sector-filter button").forEach(item=>item.classList.remove("active"));
-  button.classList.add("active");
-  updateEnergyDashboard();
-}));
-function updateEnergyDashboard(){
-  const sectors=activeSectors(),totals={};
-  let totalEnergy=0,totalJobs=0,totalCo2=0;
-  sectors.forEach(key=>{totals[key]=sum(energyData[key].generation);totalEnergy+=totals[key];totalJobs+=energyData[key].jobs;totalCo2+=totals[key]*energyData[key].co2Factor;});
-  const leading=sectors.reduce((best,key)=>totals[key]>totals[best]?key:best,sectors[0]);
-  document.getElementById("kpiEnergy").textContent=`${totalEnergy.toFixed(1)} GWh`;
-  document.getElementById("kpiContribution").textContent=sectors.length===1?`${energyData[leading].name} 100%`:`${energyData[leading].name} ${Math.round(totals[leading]/totalEnergy*100)}%`;
-  document.getElementById("kpiCo2").textContent=`${totalCo2.toFixed(1)} kt`;
-  document.getElementById("kpiJobs").textContent=totalJobs.toLocaleString();
-  document.getElementById("impactValue").textContent=totalCo2.toFixed(1);
-  document.getElementById("energyLegend").innerHTML=sectors.map(key=>`<span><i style="background:${energyData[key].color}"></i>${energyData[key].name}</span>`).join("");
-  drawEnergyChart();
-  document.getElementById("jobsChart").innerHTML=sectors.map(key=>{
-    const sector=energyData[key],max=Math.max(...sectors.map(item=>energyData[item].jobs));
-    return `<div class="bar-row"><span>${sector.name}</span><div class="bar-track"><div class="bar-fill" style="width:${sector.jobs/max*100}%;background:${sector.color}"></div></div><strong>${sector.jobs.toLocaleString()}</strong></div>`;
-  }).join("");
-  document.getElementById("careerList").innerHTML=sectors.flatMap(key=>energyData[key].careers).map(career=>`<span>${career}</span>`).join("");
-  document.getElementById("impactExplanation").textContent=sectors.length===1?`${energyData[leading].name} generation totals ${totalEnergy.toFixed(1)} GWh and estimates ${totalCo2.toFixed(1)} kt CO2 avoided using an illustrative factor.`:"Illustrative sector-specific factors estimate avoided emissions from the combined generation values.";
-  const jobLeader=sectors.reduce((best,key)=>energyData[key].jobs>energyData[best].jobs?key:best,sectors[0]);
-  document.getElementById("insights").innerHTML=`<div class="insight"><strong>${energyData[leading].name}</strong> has the largest selected generation contribution.</div><div class="insight"><strong>${energyData[jobLeader].name}</strong> has the highest illustrated employment estimate.</div><div class="insight"><strong>${leading}</strong> is the leading sector in this view.</div>`;
+const careSearchForm = document.getElementById("careSearchForm");
+document.getElementById("careLocation").addEventListener("input", () => {
+  document.getElementById("careError").textContent = "";
+  document.getElementById("careResult").replaceChildren();
+});
+careSearchForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const location = document.getElementById("careLocation").value.trim();
+  if (!location) {
+    document.getElementById("careError").textContent = "Enter a city, neighborhood or postal code.";
+    return;
+  }
+  document.getElementById("careError").textContent = "";
+  showMapSearch(`doctor clinic near ${location}`, location);
+});
+
+document.getElementById("useLocation").addEventListener("click", () => {
+  const error = document.getElementById("locationError");
+  error.textContent = "";
+  if (!navigator.geolocation) {
+    error.textContent = "Location access is not available in this browser. Search by city or postal code instead.";
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const { latitude, longitude } = position.coords;
+      showMapSearch(`doctor clinic near ${latitude},${longitude}`, "your current location");
+    },
+    locationError => {
+      const messages = {
+        1: "Location permission was not granted. You can search by city or postal code instead.",
+        2: "Your location could not be determined. Try searching by city or postal code.",
+        3: "Location lookup timed out. Try again or search by city or postal code."
+      };
+      error.textContent = messages[locationError.code] || "Location lookup failed. Search by city or postal code instead.";
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+  );
+});
+
+function showMapSearch(query, description) {
+  const url = new URL("https://www.google.com/maps/search/");
+  url.searchParams.set("api", "1");
+  url.searchParams.set("query", query);
+  const result = document.getElementById("careResult");
+  result.replaceChildren();
+
+  const message = document.createElement("p");
+  message.textContent = `Ready to search for doctors and clinics near ${description}. Your symptom answers are not part of this search.`;
+  const link = document.createElement("a");
+  link.className = "primary-button map-link";
+  link.href = url.toString();
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "Open Google Maps results";
+  const note = document.createElement("small");
+  note.textContent = "Google Maps may receive the search area when you open the results.";
+  result.append(message, link, note);
 }
-function drawEnergyChart(){
-  const canvas=document.getElementById("energyChart");
-  if(!canvas||!canvas.closest(".page").classList.contains("active"))return;
-  const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
-  canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
-  const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
-  const width=rect.width,height=rect.height,pad={left:34,right:12,top:12,bottom:24},chartWidth=width-pad.left-pad.right,chartHeight=height-pad.top-pad.bottom;
-  ctx.clearRect(0,0,width,height);ctx.font="9px Segoe UI";ctx.fillStyle="#8a96a3";ctx.textAlign="right";
-  for(let i=0;i<=4;i++){const y=pad.top+chartHeight*i/4;ctx.strokeStyle="#edf1f4";ctx.beginPath();ctx.moveTo(pad.left,y);ctx.lineTo(width-pad.right,y);ctx.stroke();ctx.fillText(String(12-i*3),pad.left-7,y+3);}
-  ctx.textAlign="center";months.forEach((month,i)=>ctx.fillText(month,pad.left+chartWidth*i/11,height-5));
-  activeSectors().forEach(key=>{const sector=energyData[key];ctx.strokeStyle=sector.color;ctx.lineWidth=2.2;ctx.beginPath();sector.generation.forEach((value,i)=>{const x=pad.left+chartWidth*i/11,y=pad.top+chartHeight*(1-value/12);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.stroke();});
-}
-window.addEventListener("resize",()=>{if(document.getElementById("page-energy").classList.contains("active"))drawEnergyChart();});
-updateEnergyDashboard();

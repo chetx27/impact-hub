@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A privacy-conscious preliminary symptom assessment and public health information platform.">
+  <meta name="description" content="A privacy-conscious symptom checker with guidance and nearby healthcare search.">
   <title>ImpactHub — Symptom Assessment</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,9 +25,9 @@
         <svg viewBox="0 0 24 24"><path d="M9 3h6v4H9zM6 5H4v16h16V5h-2M8 12h8M8 16h5"/></svg>
         <span>Symptom Assessment</span>
       </button>
-      <button class="nav-item" type="button" data-page="energy">
-        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2H11L10 22l8.5-12.2H12z"/></svg>
-        <span>Clean Energy</span>
+      <button class="nav-item" type="button" data-page="care">
+        <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Find Nearby Care</span>
       </button>
       <button class="nav-item" type="button" data-page="information">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
@@ -48,7 +48,7 @@
     <header class="topbar">
       <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
       <div class="breadcrumb"><span id="breadcrumbParent">Home</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
-      <span class="privacy-indicator"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg>Private in this browser</span>
+      <span class="privacy-indicator"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg>Health answers stay here</span>
     </header>
 
     <div class="content">
@@ -60,7 +60,7 @@
             <p class="hero-lead">Answer a few structured questions about how you are feeling and receive preliminary guidance on appropriate next steps.</p>
             <div class="hero-actions">
               <button type="button" class="primary-button" data-page="assessment">Start symptom assessment <span>→</span></button>
-              <button type="button" class="secondary-button" data-page="information">How it works</button>
+              <button type="button" class="secondary-button" data-page="care">Find nearby care</button>
             </div>
             <div class="hero-safety">
               <svg viewBox="0 0 24 24"><path d="M12 3 3 21h18zM12 9v5M12 17v.5"/></svg>
@@ -72,6 +72,7 @@
             <div class="step-preview"><span>01</span><div><strong>Describe</strong><p>Select symptoms and provide relevant details.</p></div></div>
             <div class="step-preview"><span>02</span><div><strong>Review</strong><p>Your answers are checked against clearly documented guidance rules.</p></div></div>
             <div class="step-preview"><span>03</span><div><strong>Understand</strong><p>Receive a summary and recommended next steps.</p></div></div>
+            <button type="button" class="text-button care-prompt" data-page="information">How the guidance works <span>→</span></button>
           </aside>
         </div>
       </section>
@@ -122,19 +123,34 @@
         </div>
       </section>
 
-      <section class="page" id="page-energy" data-title="Clean Energy">
-        <div class="page-heading"><div><p class="eyebrow">CLEAN ENERGY INSIGHTS</p><h1>Renewable energy and green employment</h1><p>Explore illustrative sector data. This information is not live government data.</p></div><div class="sector-filter" role="group" aria-label="Renewable sector filter"><button type="button" class="active" data-sector="all">All sectors</button><button type="button" data-sector="solar">Solar</button><button type="button" data-sector="wind">Wind</button><button type="button" data-sector="hydro">Hydro</button></div></div>
-        <div class="kpi-grid">
-          <article class="kpi"><span>Total renewable energy</span><strong id="kpiEnergy">287.2 GWh</strong><small>Illustrative annual generation</small></article>
-          <article class="kpi"><span>Leading contribution</span><strong id="kpiContribution">Solar 42%</strong><small>Share of generation</small></article>
-          <article class="kpi"><span>CO<sub>2</sub> avoided</span><strong id="kpiCo2">126.4 kt</strong><small>Illustrative estimate</small></article>
-          <article class="kpi"><span>Green jobs</span><strong id="kpiJobs">2,410</strong><small>Illustrative workforce</small></article>
+      <section class="page" id="page-care" data-title="Find Nearby Care">
+        <div class="page-heading"><div><p class="eyebrow">LOCAL CARE SEARCH</p><h1>Find a doctor or clinic</h1><p>Search local map listings by area, or use your current location if you choose.</p></div></div>
+        <div class="care-layout">
+          <section class="care-search panel">
+            <form id="careSearchForm" novalidate>
+              <label for="careLocation">City, neighborhood or postal code</label>
+              <div class="care-search-row">
+                <input id="careLocation" name="location" type="search" autocomplete="postal-code" aria-describedby="careError" placeholder="For example, Pune or 411001" required>
+                <button class="primary-button" type="submit">Search nearby</button>
+              </div>
+              <p class="care-error" id="careError" role="alert"></p>
+            </form>
+            <div class="care-divider"><span>OR</span></div>
+            <button type="button" class="secondary-button" id="useLocation">Use my current location</button>
+            <p class="care-error" id="locationError" role="status" aria-live="polite"></p>
+            <div class="care-result" id="careResult" aria-live="polite"></div>
+          </section>
+          <aside class="care-info">
+            <h2>What to expect</h2>
+            <ul>
+              <li>Search results are provided by Google Maps, not verified by this app.</li>
+              <li>Check clinic hours, services and contact details before visiting.</li>
+              <li>This tool does not book appointments or confirm availability.</li>
+            </ul>
+            <div class="care-privacy"><strong>Your privacy</strong><p>Your symptom answers are never included in the search. If you choose a location search, the area or coordinates are shared with Google Maps only when you open the results.</p></div>
+            <div class="care-emergency"><strong>Possible emergency?</strong><p>Do not wait for map results. Call your local emergency number or seek immediate medical help.</p></div>
+          </aside>
         </div>
-        <div class="energy-grid">
-          <article class="panel"><div class="panel-head"><div><p class="eyebrow">MONTHLY GENERATION</p><h2>Energy production</h2></div><span class="unit">GWh</span></div><div class="legend" id="energyLegend"></div><div class="chart-wrap"><canvas id="energyChart" role="img" aria-label="Monthly renewable energy generation chart"></canvas></div></article>
-          <article class="panel"><div class="panel-head"><div><p class="eyebrow">WORKFORCE</p><h2>Employment by sector</h2></div></div><div class="bar-chart" id="jobsChart"></div><div class="career-list" id="careerList"></div></article>
-        </div>
-        <div class="energy-grid lower"><article class="panel"><div class="panel-head"><div><p class="eyebrow">ENVIRONMENTAL ESTIMATE</p><h2>CO<sub>2</sub> emissions avoided</h2></div></div><div class="impact-content"><div class="impact-ring" id="impactRing"><strong id="impactValue">126.4</strong><span>kt CO<sub>2</sub></span></div><p id="impactExplanation">Estimated from illustrative generation values using sector-specific avoided-emissions factors.</p></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">INTERPRETATION</p><h2>What the data tells us</h2></div></div><div id="insights" class="insights"></div></article></div>
       </section>
 
       <section class="page" id="page-information" data-title="Healthcare Information">
@@ -143,14 +159,14 @@
           <article><h2>What information to provide</h2><p>Select up to four symptoms, share how long they have been present and rate each symptom's severity. You can also describe whether they are improving or getting worse.</p></article>
           <article><h2>Guidance categories</h2><div class="category-note"><span class="status-dot general"></span><div><strong>General guidance</strong><p>Focuses on monitoring, basic self-care and knowing when to seek advice.</p></div></div><div class="category-note"><span class="status-dot consultation"></span><div><strong>Professional medical consultation</strong><p>May benefit from assessment by a qualified healthcare professional.</p></div></div><div class="category-note"><span class="status-dot urgent"></span><div><strong>Urgent medical attention</strong><p>Potential warning signs require immediate medical assistance.</p></div></div></article>
           <article><h2>Why this cannot diagnose</h2><p>Symptoms overlap across many conditions and important details may be missing. This application has not been clinically validated and cannot confirm a diagnosis or replace professional judgment.</p></article>
-          <article><h2>Privacy</h2><p>Your selections remain in the browser and are not sent to an API or stored in a database. The page may retain answers only while it is open. Resetting clears the form and result.</p></article>
-          <article><h2>When not to rely on this tool</h2><p>Do not delay emergency care for severe chest discomfort, serious breathing difficulty, fainting, confusion or other sudden concerning symptoms. This tool also may not safely account for every individual medical situation.</p></article>
+          <article><h2>Privacy</h2><p>Your symptom answers stay in this browser and are not stored or transmitted. Nearby-care search is separate: if you choose to open map results, the location or area you provided is sent to Google Maps. No symptom details are included.</p></article>
+          <article><h2>When not to rely on this tool</h2><p>Do not delay emergency care for chest pain, severe breathing difficulty or other sudden concerning symptoms. This tool also may not safely account for every individual medical situation.</p></article>
         </div>
       </section>
 
       <section class="page" id="page-about" data-title="About">
         <div class="page-heading"><div><p class="eyebrow">ABOUT</p><h1>Designed for clarity and responsible use</h1></div></div>
-        <article class="about-panel"><h2>ImpactHub</h2><p>ImpactHub is a browser-based educational project that combines structured preliminary symptom guidance with clean-energy information. It uses HTML, CSS and JavaScript without an account, database or external health API.</p><div class="about-values"><div><strong>Privacy conscious</strong><span>Assessment details stay in the current browser session.</span></div><div><strong>Transparent</strong><span>Guidance rules and limitations are documented.</span></div><div><strong>Accessible</strong><span>Keyboard-friendly controls and clear status language.</span></div></div></article>
+        <article class="about-panel"><h2>ImpactHub</h2><p>ImpactHub is a browser-based symptom guidance project. It helps people organize what they are experiencing, understand possible next steps and prepare to speak with a healthcare professional.</p><div class="about-values"><div><strong>Privacy conscious</strong><span>Health answers stay in the browser and are not sent to a service.</span></div><div><strong>Transparent</strong><span>Guidance rules and limitations are documented.</span></div><div><strong>Useful next steps</strong><span>Prepare a summary or search local map listings for care.</span></div></div></article>
       </section>
     </div>
     <footer><span>ImpactHub · Educational guidance only</span><span>Local browser application</span></footer>
