@@ -83,49 +83,15 @@
         </div>
 
         <div class="assessment-progress" aria-label="Assessment progress">
-          <button type="button" class="progress-step active" data-step="1"><span>1</span><div><strong>Patient details</strong><small>Age and context</small></div></button>
-          <button type="button" class="progress-step" data-step="2"><span>2</span><div><strong>Symptoms</strong><small>Select symptoms</small></div></button>
-          <button type="button" class="progress-step" data-step="3"><span>3</span><div><strong>Symptom details</strong><small>Timing and severity</small></div></button>
-          <button type="button" class="progress-step" data-step="4"><span>4</span><div><strong>Review</strong><small>Check and submit</small></div></button>
+          <button type="button" class="progress-step active" data-step="1"><span>1</span><div><strong>Symptoms</strong><small>Select what applies</small></div></button>
+          <button type="button" class="progress-step" data-step="2"><span>2</span><div><strong>Quick details</strong><small>Timing and severity</small></div></button>
+          <button type="button" class="progress-step" data-step="3"><span>3</span><div><strong>Review</strong><small>Check and continue</small></div></button>
         </div>
 
         <div class="assessment-shell" id="assessmentShell">
           <form id="assessmentForm" novalidate>
             <div class="assessment-step active" data-step-panel="1">
-              <div class="section-heading"><span>Step 1 of 4</span><h2>Patient details</h2><p>Provide only the information relevant to this assessment.</p></div>
-              <fieldset class="form-group">
-                <legend>Age range <span class="required">Required</span></legend>
-                <div class="radio-grid age-grid">
-                  <label><input type="radio" name="age" value="Under 18"><span>Under 18</span></label>
-                  <label><input type="radio" name="age" value="18–39"><span>18–39</span></label>
-                  <label><input type="radio" name="age" value="40–64"><span>40–64</span></label>
-                  <label><input type="radio" name="age" value="65 or older"><span>65 or older</span></label>
-                </div>
-                <p class="field-error" id="ageError"></p>
-              </fieldset>
-              <fieldset class="form-group">
-                <legend>Relevant medical history <span class="optional">Optional</span></legend>
-                <p class="field-help">This context may help you prepare for a professional discussion. It is not used to diagnose a condition.</p>
-                <div class="checkbox-grid compact-grid">
-                  <label><input type="checkbox" name="history" value="Heart or blood vessel condition"><span>Heart or blood vessel condition</span></label>
-                  <label><input type="checkbox" name="history" value="Lung or breathing condition"><span>Lung or breathing condition</span></label>
-                  <label><input type="checkbox" name="history" value="Weakened immune system"><span>Weakened immune system</span></label>
-                  <label><input type="checkbox" name="history" value="Other significant condition"><span>Other significant condition</span></label>
-                </div>
-              </fieldset>
-              <fieldset class="form-group" id="pregnancyGroup">
-                <legend>Pregnancy-related context <span class="optional">Optional</span></legend>
-                <div class="radio-grid three-grid">
-                  <label><input type="radio" name="pregnancy" value="Not applicable"><span>Not applicable</span></label>
-                  <label><input type="radio" name="pregnancy" value="Pregnant or could be pregnant"><span>Pregnant or could be pregnant</span></label>
-                  <label><input type="radio" name="pregnancy" value="Prefer not to say"><span>Prefer not to say</span></label>
-                </div>
-              </fieldset>
-              <div class="step-actions"><span></span><button type="button" class="primary-button next-step" data-next="2">Continue to symptoms</button></div>
-            </div>
-
-            <div class="assessment-step" data-step-panel="2">
-              <div class="section-heading"><span>Step 2 of 4</span><h2>Select your symptoms</h2><p>Choose all symptoms that are currently present or have concerned you.</p></div>
+              <div class="section-heading"><span>Step 1 of 3</span><h2>Select your symptoms</h2><p>Choose all symptoms that apply. Search or open a category to begin.</p></div>
               <div class="symptom-toolbar">
                 <label class="search-field"><span class="sr-only">Search symptoms</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="symptomSearch" type="search" placeholder="Search symptoms"></label>
                 <div class="selected-count"><strong id="selectedCount">0</strong> selected <button type="button" id="clearSymptoms">Clear</button></div>
@@ -134,21 +100,21 @@
               <div class="symptom-catalog" id="symptomCatalog"></div>
               <p class="field-error" id="symptomsError"></p>
               <div class="selected-summary" id="selectedSummary" aria-live="polite"></div>
-              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="1">Back</button><button type="button" class="primary-button next-step" data-next="3">Continue to details</button></div>
+              <div class="step-actions"><span></span><button type="button" class="primary-button next-step" data-next="2">Continue to details</button></div>
+            </div>
+
+            <div class="assessment-step" data-step-panel="2">
+              <div class="section-heading"><span>Step 2 of 3</span><h2>Quick symptom details</h2><p>Answer only the questions you can. This takes less than a minute.</p></div>
+              <div id="symptomDetails" class="symptom-details"></div>
+              <label class="additional-field">Anything else you want to add? <span>Optional</span><textarea id="additionalInfo" rows="3" placeholder="For example, whether symptoms are worsening."></textarea></label>
+              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="1">Back</button><button type="button" class="primary-button next-step" data-next="3">Review answers</button></div>
             </div>
 
             <div class="assessment-step" data-step-panel="3">
-              <div class="section-heading"><span>Step 3 of 4</span><h2>Symptom details</h2><p>Add information for each selected symptom. You can leave fields open if you are unsure.</p></div>
-              <div id="symptomDetails" class="symptom-details"></div>
-              <label class="additional-field">Anything else we should know? <span>Optional</span><textarea id="additionalInfo" rows="4" placeholder="Describe when symptoms changed, relevant triggers or concerns."></textarea></label>
-              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="2">Back</button><button type="button" class="primary-button next-step" data-next="4">Review answers</button></div>
-            </div>
-
-            <div class="assessment-step" data-step-panel="4">
-              <div class="section-heading"><span>Step 4 of 4</span><h2>Review your answers</h2><p>Check that the information is complete enough before seeing guidance.</p></div>
+              <div class="section-heading"><span>Step 3 of 3</span><h2>Review your answers</h2><p>Make sure the main information is correct before continuing.</p></div>
               <div class="review-sections" id="reviewSections"></div>
               <div class="review-safety"><strong>Before you continue</strong><p>This is an educational preliminary guidance tool. It cannot diagnose a condition or replace professional medical advice.</p></div>
-              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="3">Back</button><button type="button" class="primary-button" id="evaluateButton">Review and continue</button></div>
+              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="2">Back</button><button type="button" class="primary-button" id="evaluateButton">Get guidance</button></div>
             </div>
           </form>
 

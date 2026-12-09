@@ -89,17 +89,10 @@ document.querySelectorAll(".progress-step").forEach(button => button.addEventLis
 }));
 document.querySelectorAll(".next-step").forEach(button => button.addEventListener("click", () => {
   const next = Number(button.dataset.next);
-  if (next === 2 && !validatePatientDetails()) return;
-  if (next === 3 && !validateSymptomSelection()) return;
+  if (next === 2 && !validateSymptomSelection()) return;
   setStep(next);
 }));
 document.querySelectorAll(".previous-step").forEach(button => button.addEventListener("click", () => setStep(Number(button.dataset.prev))));
-
-function validatePatientDetails() {
-  const age = document.querySelector('input[name="age"]:checked');
-  document.getElementById("ageError").textContent = age ? "" : "Select an age range.";
-  return Boolean(age);
-}
 
 function validateSymptomSelection() {
   document.getElementById("symptomsError").textContent = state.selected.size ? "" : "Select at least one symptom.";
@@ -195,79 +188,54 @@ function makeSelect(label, name, options, selected = "") {
 function renderSymptomDetails() {
   const container = document.getElementById("symptomDetails");
   container.replaceChildren();
-  state.selected.forEach(name => {
-    const previous = state.details[name] || {};
-    const card = document.createElement("section");
-    card.className = "symptom-detail-card";
-    const title = document.createElement("h3");
-    title.textContent = name;
-    card.append(title);
-    const grid = document.createElement("div");
-    grid.className = "detail-grid";
-    const onset = makeSelect("When did it begin?", "onset", ["","Within the past 24 hours","1–3 days ago","4–7 days ago","More than 7 days ago"], previous.onset);
-    const duration = makeSelect("How long has it been present?", "duration", ["","Less than 24 hours","1–3 days","4–7 days","More than 7 days","It comes and goes"], previous.duration);
-    const progression = makeSelect("Is it changing?", "progression", ["","Improving","Worsening","Unchanged","Unsure"], previous.progression);
-    const severity = makeSelect("How severe does it feel?", "severity", ["","Mild","Moderate","Severe"], previous.severity);
-    const pattern = makeSelect("Is it constant or intermittent?", "pattern", ["","Constant","It comes and goes","Unsure"], previous.pattern);
-    grid.append(onset,duration,progression,severity,pattern);
-    const trigger = document.createElement("label");
-    trigger.className = "detail-full";
-    trigger.textContent = "What makes it better or worse?";
-    const triggerInput = document.createElement("input");
-    triggerInput.type = "text";
-    triggerInput.name = "trigger";
-    triggerInput.value = previous.trigger || "";
-    trigger.append(triggerInput);
-    grid.append(trigger);
+  if (!state.selected.size) {
+    container.textContent = "No symptoms selected.";
+    return;
+  }
+  const firstName = Array.from(state.selected)[0];
+  const previous = state.details[firstName] || {};
+  const card = document.createElement("section");
+  card.className = "symptom-detail-card";
+  const title = document.createElement("h3");
+  title.textContent = "How are the symptoms?";
+  card.append(title);
+  const grid = document.createElement("div");
+  grid.className = "detail-grid";
+  grid.append(
+    makeSelect("How long?", "duration", ["","Less than 24 hours","1–3 days","4–7 days","More than 7 days","It comes and goes"], previous.duration),
+    makeSelect("How severe?", "severity", ["","Mild","Moderate","Severe"], previous.severity),
+    makeSelect("Are they changing?", "progression", ["","Improving","Worsening","Unchanged","Unsure"], previous.progression)
+  );
+  card.append(grid);
 
-    if (name === "Fever") {
-      const temp = makeSelect("Was a temperature measured?", "temperature", ["","Not measured","Below 38°C / 100.4°F","38°C / 100.4°F or higher","Unsure"], previous.temperature);
-      temp.className = "";
-      grid.append(temp);
-    }
-    card.append(grid);
-
-    if (name === "Shortness of breath") {
-      const alert = document.createElement("label");
-      alert.className = "breathing-alert";
-      const check = document.createElement("input");
-      check.type = "checkbox";
-      check.name = "breathingEmergency";
-      check.checked = previous.breathingEmergency === "yes";
-      alert.append(check);
-      alert.append(document.createTextNode(" I have sudden, severe or rapidly worsening shortness of breath."));
-      card.append(alert);
-    }
-    card.addEventListener("change", () => collectSymptomDetails(name, card));
-    card.addEventListener("input", () => collectSymptomDetails(name, card));
-    container.append(card);
-  });
-  if (!state.selected.size) container.textContent = "No symptoms selected.";
+  if (state.selected.has("Shortness of breath")) {
+    const alert = document.createElement("label");
+    alert.className = "breathing-alert";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.name = "breathingEmergency";
+    check.checked = previous.breathingEmergency === "yes";
+    alert.append(check);
+    alert.append(document.createTextNode(" The breathing difficulty is sudden, severe or rapidly worsening."));
+    card.append(alert);
+  }
+  card.addEventListener("change", () => collectSharedDetails(card));
+  container.append(card);
+  collectSharedDetails(card);
 }
 
-function collectSymptomDetails(name, card) {
-  state.details[name] = {
-    onset: card.querySelector('[name="onset"]')?.value || "",
+function collectSharedDetails(card) {
+  const detail = {
     duration: card.querySelector('[name="duration"]')?.value || "",
     progression: card.querySelector('[name="progression"]')?.value || "",
     severity: card.querySelector('[name="severity"]')?.value || "",
-    pattern: card.querySelector('[name="pattern"]')?.value || "",
-    trigger: card.querySelector('[name="trigger"]')?.value || "",
-    temperature: card.querySelector('[name="temperature"]')?.value || "",
     breathingEmergency: card.querySelector('[name="breathingEmergency"]')?.checked ? "yes" : ""
   };
-}
-
-function getPatientContext() {
-  const age = document.querySelector('input[name="age"]:checked')?.value || "";
-  const history = [...document.querySelectorAll('input[name="history"]:checked')].map(input => input.value);
-  const pregnancy = document.querySelector('input[name="pregnancy"]:checked')?.value || "";
-  return { age, history, pregnancy };
+  state.selected.forEach(name => { state.details[name] = { ...detail }; });
 }
 
 function renderReview() {
   const container = document.getElementById("reviewSections");
-  const context = getPatientContext();
   const symptomNames = Array.from(state.selected);
   const detailRows = symptomNames.map(name => {
     const detail = state.details[name] || {};
@@ -275,10 +243,9 @@ function renderReview() {
     return `<li><strong>${name}:</strong> ${parts.length ? parts.join(", ") : "Details not provided"}</li>`;
   }).join("");
   container.innerHTML = `
-    <article class="review-section"><div class="review-section-head"><h3>Patient details</h3><button type="button" data-edit="1">Edit</button></div><p><strong>Age:</strong> ${context.age || "Not provided"}<br><strong>Relevant history:</strong> ${context.history.length ? context.history.join(", ") : "None stated"}<br><strong>Pregnancy context:</strong> ${context.pregnancy || "Not provided"}</p></article>
-    <article class="review-section"><div class="review-section-head"><h3>Selected symptoms</h3><button type="button" data-edit="2">Edit</button></div><p>${symptomNames.join(", ")}</p></article>
-    <article class="review-section wide"><div class="review-section-head"><h3>Symptom details</h3><button type="button" data-edit="3">Edit</button></div><ul>${detailRows}</ul></article>
-    <article class="review-section wide"><div class="review-section-head"><h3>Additional information</h3><button type="button" data-edit="3">Edit</button></div><p>${escapeText(document.getElementById("additionalInfo").value.trim()) || "None provided"}</p></article>`;
+    <article class="review-section"><div class="review-section-head"><h3>Selected symptoms</h3><button type="button" data-edit="1">Edit</button></div><p>${symptomNames.join(", ")}</p></article>
+    <article class="review-section"><div class="review-section-head"><h3>Quick details</h3><button type="button" data-edit="2">Edit</button></div><ul>${detailRows}</ul></article>
+    <article class="review-section wide"><div class="review-section-head"><h3>Additional information</h3><button type="button" data-edit="2">Edit</button></div><p>${escapeText(document.getElementById("additionalInfo").value.trim()) || "None provided"}</p></article>`;
   container.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => setStep(Number(button.dataset.edit))));
 }
 
@@ -290,7 +257,6 @@ function escapeText(value) {
 
 function evaluateAssessment() {
   const symptoms = Array.from(state.selected);
-  const context = getPatientContext();
   const details = state.details;
   const emergencyReasons = [];
 
@@ -316,9 +282,8 @@ function evaluateAssessment() {
     const prolonged = symptoms.some(name => ["More than 7 days","4–7 days"].includes(details[name]?.duration));
     const worsening = symptoms.some(name => details[name]?.progression === "Worsening");
     const uncertain = symptoms.some(name => !details[name]?.duration && !details[name]?.severity);
-    const vulnerable = context.age === "Under 18" || context.age === "65 or older" || context.pregnancy === "Pregnant or could be pregnant";
 
-    if (severe || prolonged || worsening || uncertain || vulnerable || context.history.length) {
+    if (severe || prolonged || worsening || uncertain) {
       category = "consultation";
       title = "Professional medical consultation";
       explanation = "The reported details indicate that professional medical assessment may be appropriate.";
@@ -327,8 +292,6 @@ function evaluateAssessment() {
       if (prolonged) reasons.push("A symptom was reported as lasting several days.");
       if (worsening) reasons.push("A symptom was reported as worsening.");
       if (uncertain) reasons.push("Some symptom details were not provided.");
-      if (vulnerable) reasons.push("A relevant age or pregnancy context was provided.");
-      if (context.history.length) reasons.push("Relevant medical-history context was provided.");
       why = reasons.join(" ");
       nextSteps = [
         "Contact a qualified healthcare professional or local medical service.",
@@ -359,18 +322,14 @@ function renderResult(category,title,explanation,why,nextSteps) {
     const detail = state.details[name] || {};
     return `<div><strong>${name}</strong><span>${[detail.duration || "Duration not provided", detail.severity || "Severity not provided", detail.progression || "Progression not provided"].join(" · ")}</span></div>`;
   }).join("");
-  const context = getPatientContext();
   const additional = document.getElementById("additionalInfo").value.trim();
   const consultationText = [
     "Symptom summary",
     `Symptoms: ${symptomNames.join(", ")}`,
     ...symptomNames.map(name => {
       const d = state.details[name] || {};
-      return `${name}: onset ${d.onset || "not provided"}; duration ${d.duration || "not provided"}; progression ${d.progression || "not provided"}; severity ${d.severity || "not provided"}; pattern ${d.pattern || "not provided"}${d.trigger ? `; trigger: ${d.trigger}` : ""}`;
+      return `${name}: duration ${d.duration || "not provided"}; progression ${d.progression || "not provided"}; severity ${d.severity || "not provided"}`;
     }),
-    `Age range: ${context.age || "not provided"}`,
-    `Relevant medical history: ${context.history.length ? context.history.join(", ") : "none stated"}`,
-    `Pregnancy context: ${context.pregnancy || "not provided"}`,
     `Additional information: ${additional || "none provided"}`
   ].join("\n");
 

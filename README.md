@@ -48,16 +48,16 @@ No external medical source is claimed. The rules are simple, safety-oriented sof
 ## Test cases
 
 1. Navigate across every page.
-2. Start an assessment and attempt to continue without age: validation must show.
-3. Attempt to continue without a symptom: validation must show.
-4. Search and category-filter symptoms.
-5. Select multiple symptoms and verify retained selection across steps.
+2. Start the assessment and attempt to continue without symptoms: validation must show.
+3. Search and category-filter symptoms.
+4. Select multiple symptoms and verify retained selection across steps.
+5. Confirm the shared quick-details step asks only duration, severity and progression.
 6. Edit an earlier step from review.
 7. Submit chest discomfort and verify urgent guidance.
-8. Submit breathing difficulty with the severe breathing follow-up and verify urgent guidance.
+8. Submit breathing difficulty with the severe breathing warning and verify urgent guidance.
 9. Submit severe symptoms and verify consultation guidance.
 10. Submit mild, improving, recent symptoms and verify general guidance.
-11. Verify missing symptom details produces conservative consultation guidance.
+11. Verify missing symptom details produce conservative consultation guidance.
 12. Copy and print the generated consultation summary.
 13. Reset and verify in-memory answers are cleared.
 14. Use mobile and desktop layouts and verify no horizontal overflow.
