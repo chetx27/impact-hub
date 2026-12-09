@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public-impact dashboard for clean energy, green jobs and preliminary symptom guidance.">
+  <title>ImpactHub | SDG 3 &amp; 8</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <button class="brand" type="button" data-page="overview" aria-label="Go to overview">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2"/><circle cx="16" cy="16" r="5"/></svg>
+      </span>
+      <span><strong>ImpactHub</strong><small>Public impact platform</small></span>
+    </button>
+
+    <nav aria-label="Main navigation">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item active" type="button" data-page="overview">
+        <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        <span>Overview</span>
+      </button>
+      <button class="nav-item" type="button" data-page="energy">
+        <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2H11L10 22l8.5-12.2H12z"/></svg>
+        <span>Clean Energy &amp; Jobs</span>
+      </button>
+      <button class="nav-item" type="button" data-page="health">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6.2-8 11-8 11z"/><path d="M8.5 12h2l1-2.5 1.5 5 1-2.5h2"/></svg>
+        <span>Symptom Checker</span>
+      </button>
+      <button class="nav-item" type="button" data-page="impact">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+        <span>Project Impact</span>
+      </button>
+      <button class="nav-item" type="button" data-page="about">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <span>About the Project</span>
+      </button>
+    </nav>
+
+    <div class="sdg-links">
+      <p class="nav-label">UN goals</p>
+      <button type="button" data-page="energy"><span class="sdg-badge sdg8">8</span><span>Decent work</span></button>
+      <button type="button" data-page="health"><span class="sdg-badge sdg3">3</span><span>Good health</span></button>
+    </div>
+  </aside>
+
+  <main class="main-shell">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="breadcrumb"><span id="breadcrumbParent">Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+      <div class="top-actions">
+        <span class="privacy-note"><span class="status-dot"></span>Browser-based</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="page active" id="page-overview" data-title="Overview">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PUBLIC-IMPACT PLATFORM</p>
+            <h1>Clear information for better decisions</h1>
+            <p>Explore renewable energy employment and receive educational symptom guidance through two independent, client-side tools.</p>
+          </div>
+          <div class="goal-pills"><span class="goal sdg8">SDG 8</span><span class="goal sdg3">SDG 3</span></div>
+        </div>
+
+        <div class="overview-grid">
+          <article class="module-card energy-card">
+            <div class="module-card-head"><span class="module-icon bolt">8</span><span class="demo-tag">DEMO DATA</span></div>
+            <p class="card-kicker">Clean energy &amp; jobs</p>
+            <h2>Renewable energy<br>at a glance</h2>
+            <p>Compare monthly generation, sector employment and estimated emissions avoided.</p>
+            <div class="mini-stats">
+              <div><strong id="overviewEnergy">124.8</strong><span>GWh generated</span></div>
+              <div><strong id="overviewJobs">2,410</strong><span>green jobs</span></div>
+            </div>
+            <button class="primary-button" type="button" data-page="energy">Open energy dashboard <span>→</span></button>
+          </article>
+
+          <article class="module-card health-card">
+            <div class="module-card-head"><span class="module-icon health">3</span><span class="local-tag">LOCAL ONLY</span></div>
+            <p class="card-kicker">Symptom guidance</p>
+            <h2>Understand which next step may be appropriate</h2>
+            <p>Select symptoms, severity and duration for preliminary, clearly labelled guidance.</p>
+            <div class="health-points">
+              <span><i>1</i>Select symptoms</span>
+              <span><i>2</i>Share severity</span>
+              <span><i>3</i>Review guidance</span>
+            </div>
+            <button class="secondary-button" type="button" data-page="health">Check symptoms <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="overview-bottom">
+          <article>
+            <p class="eyebrow">WHY IT MATTERS</p>
+            <h3>One platform, two public-interest questions</h3>
+          </article>
+          <p><strong>Economic growth:</strong> clean energy expansion is linked to skilled employment and lower emissions.</p>
+          <p><strong>Human well-being:</strong> early guidance can help people recognise warning signs and seek timely care.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-energy" data-title="Clean Energy &amp; Jobs">
+        <div class="page-heading energy-heading">
+          <div><p class="eyebrow">SDG 8 · ECONOMIC GROWTH</p><h1>Clean Energy &amp; Green Jobs</h1><p>Interactive sample dataset for planning and education. Figures are illustrative, not live government statistics.</p></div>
+          <div class="sector-filter" role="group" aria-label="Filter renewable energy sector">
+            <button type="button" class="active" data-sector="all">All sectors</button>
+            <button type="button" data-sector="solar">Solar</button>
+            <button type="button" data-sector="wind">Wind</button>
+            <button type="button" data-sector="hydro">Hydro</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi"><span>Total renewable energy</span><strong id="kpiEnergy">124.8 GWh</strong><small>Monthly output across sectors</small></article>
+          <article class="kpi"><span>Leading contribution</span><strong id="kpiContribution">Solar 42%</strong><small>Share of generation</small></article>
+          <article class="kpi"><span>CO<sub>2</sub> avoided</span><strong id="kpiCo2">54.9 kt</strong><small>Estimated emissions reduction</small></article>
+          <article class="kpi"><span>Green jobs</span><strong id="kpiJobs">2,410</strong><small>Estimated workforce supported</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel generation-panel">
+            <div class="panel-head"><div><p class="eyebrow">ENERGY ANALYSIS</p><h2>Monthly generation</h2></div><span class="unit">GWh</span></div>
+            <div class="legend" id="energyLegend"></div>
+            <div class="chart-wrap"><canvas id="energyChart" role="img" aria-label="Monthly renewable energy generation chart"></canvas></div>
+          </article>
+
+          <article class="panel jobs-panel">
+            <div class="panel-head"><div><p class="eyebrow">WORKFORCE</p><h2>Employment by sector</h2></div></div>
+            <div class="bar-chart" id="jobsChart" aria-label="Employment by renewable energy sector"></div>
+            <div class="career-list" id="careerList"></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid lower-grid">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">ENVIRONMENTAL IMPACT</p><h2>Estimated CO<sub>2</sub> avoided</h2></div></div>
+            <div class="impact-content"><div class="impact-ring" id="impactRing"><strong id="impactValue">54.9</strong><span>kt CO<sub>2</sub></span></div><div><h3 id="impactTitle">Combined sector impact</h3><p id="impactExplanation">Estimated from the demo generation values using an illustrative avoided-emissions factor.</p></div></div>
+          </article>
+          <article class="panel insights-panel">
+            <div class="panel-head"><div><p class="eyebrow">INTERPRETATION</p><h2>What the data tells us</h2></div></div>
+            <div id="insights" class="insights"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-health" data-title="Symptom Checker">
+        <div class="page-heading">
+          <div><p class="eyebrow">SDG 3 · GOOD HEALTH &amp; WELL-BEING</p><h1>Patient Symptom Checker</h1><p>Preliminary educational guidance—not a diagnosis or a substitute for professional medical care.</p></div>
+        </div>
+
+        <div class="health-layout">
+          <form class="health-form" id="symptomForm" novalidate>
+            <div class="form-section">
+              <div class="section-number">1</div><div><h2>Patient information</h2><p>Optional details only</p></div>
+            </div>
+            <fieldset>
+              <legend>Age range</legend>
+              <div class="choice-grid age-grid">
+                <label><input type="radio" name="age" value="under18"><span>Under 18</span></label>
+                <label><input type="radio" name="age" value="18-39"><span>18–39</span></label>
+                <label><input type="radio" name="age" value="40-64"><span>40–64</span></label>
+                <label><input type="radio" name="age" value="65plus"><span>65+</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form-section"><div class="section-number">2</div><div><h2>Select symptoms</h2><p>Choose every symptom that applies</p></div></div>
+            <fieldset>
+              <legend class="sr-only">Symptoms</legend>
+              <div class="choice-grid symptom-grid" id="symptomChoices">
+                <label><input type="checkbox" name="symptom" value="Fever"><span>Fever</span></label>
+                <label><input type="checkbox" name="symptom" value="Cough"><span>Cough</span></label>
+                <label><input type="checkbox" name="symptom" value="Headache"><span>Headache</span></label>
+                <label><input type="checkbox" name="symptom" value="Sore throat"><span>Sore throat</span></label>
+                <label><input type="checkbox" name="symptom" value="Fatigue"><span>Fatigue</span></label>
+                <label><input type="checkbox" name="symptom" value="Nausea"><span>Nausea</span></label>
+                <label><input type="checkbox" name="symptom" value="Dizziness"><span>Dizziness</span></label>
+                <label><input type="checkbox" name="symptom" value="Breathing difficulty"><span>Breathing difficulty</span></label>
+                <label><input type="checkbox" name="symptom" value="Chest pain"><span>Chest pain</span></label>
+              </div>
+              <p class="field-error" id="symptomError"></p>
+            </fieldset>
+
+            <div class="form-section"><div class="section-number">3</div><div><h2>Describe the symptoms</h2><p>This helps provide more appropriate guidance</p></div></div>
+            <div class="form-row">
+              <label>How long?
+                <select id="duration" required>
+                  <option value="">Select duration</option>
+                  <option value="less24">Less than 24 hours</option>
+                  <option value="1-3">1–3 days</option>
+                  <option value="4-7">4–7 days</option>
+                  <option value="over7">More than 7 days</option>
+                </select>
+                <span class="field-error" id="durationError"></span>
+              </label>
+              <label>Severity
+                <select id="severity" required>
+                  <option value="">Select severity</option>
+                  <option value="mild">Mild</option>
+                  <option value="moderate">Moderate</option>
+                  <option value="severe">Severe</option>
+                </select>
+                <span class="field-error" id="severityError"></span>
+              </label>
+            </div>
+            <label class="additional">Additional information <span>Optional</span>
+              <textarea id="additionalInfo" rows="3" placeholder="Examples: symptoms are worsening, or a specific trigger is known"></textarea>
+            </label>
+            <div class="privacy-line"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg><span>Your responses stay in this browser and are not stored or sent anywhere.</span></div>
+            <div class="form-actions"><button type="submit" class="primary-button">Evaluate symptoms</button><button type="reset" class="text-button" id="resetButton">Clear all</button></div>
+          </form>
+
+          <aside class="result-panel" id="resultPanel" aria-live="polite">
+            <div class="result-empty">
+              <div class="result-icon"><svg viewBox="0 0 32 32"><path d="M16 28c7 0 12-5 12-12S23 4 16 4 4 9 4 16s5 12 12 12z"/><path d="M16 9v8l5 3"/></svg></div>
+              <h2>Ready for an assessment</h2>
+              <p>Complete the form to receive educational next-step guidance.</p>
+              <div class="notice"><strong>Important</strong><span>This tool does not diagnose conditions or prescribe medication.</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-impact" data-title="Project Impact">
+        <div class="page-heading"><div><p class="eyebrow">PROJECT OUTCOMES</p><h1>Connecting technology to public impact</h1><p>This project demonstrates how browser-based tools can make useful sustainability and health information easier to understand.</p></div></div>
+        <div class="impact-grid">
+          <article class="impact-card"><span class="goal sdg8">SDG 8</span><h2>Decent Work &amp; Economic Growth</h2><h3>Problem addressed</h3><p>Renewable energy and employment information is often fragmented across static reports.</p><h3>Features implemented</h3><ul><li>Sector filtering and dynamic KPIs</li><li>Generation and employment charts</li><li>Environmental impact estimates</li><li>Calculated project insights</li></ul><h3>Expected social impact</h3><p>Helps students and local planners understand how clean energy growth can support skilled employment.</p></article>
+          <article class="impact-card"><span class="goal sdg3">SDG 3</span><h2>Good Health &amp; Well-being</h2><h3>Problem addressed</h3><p>People may ignore early symptoms or struggle to decide whether professional care is needed.</p><h3>Features implemented</h3><ul><li>Accessible symptom input</li><li>Rule-based, warning-first evaluation</li><li>Clear guidance categories</li><li>Local privacy and reset controls</li></ul><h3>Expected social impact</h3><p>Encourages appropriate monitoring or timely professional consultation without pretending to diagnose.</p></article>
+        </div>
+        <div class="tech-and-limits">
+          <article><p class="eyebrow">IMPLEMENTATION</p><h2>Client-side technology</h2><div class="tech-tags"><span>HTML5</span><span>CSS Grid &amp; Flexbox</span><span>JavaScript</span><span>Canvas charts</span><span>DOM manipulation</span></div></article>
+          <article><p class="eyebrow">LIMITATIONS</p><h2>Responsible use</h2><p>The energy data is illustrative and should not be used for policy decisions. The symptom checker is educational and cannot account for individual medical history or provide diagnosis.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-about" data-title="About the Project">
+        <div class="page-heading"><div><p class="eyebrow">ABOUT IMPACTHUB</p><h1>A student-built public-impact project</h1></div></div>
+        <article class="about-panel">
+          <h2>Our purpose</h2>
+          <p>ImpactHub shows how HTML5, CSS3 and JavaScript can turn the Sustainable Development Goals into practical, understandable browser experiences.</p>
+          <div class="about-values"><div><strong>Accessible</strong><span>Clear language and keyboard-friendly controls</span></div><div><strong>Transparent</strong><span>Sample data and limitations are identified</span></div><div><strong>Local</strong><span>No health information leaves the browser</span></div></div>
+        </article>
+      </section>
+    </div>
+
+    <footer><span>ImpactHub · Educational public-impact project</span><span>HTML5 · CSS3 · JavaScript</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
