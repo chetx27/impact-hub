@@ -3,253 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A public-impact dashboard for clean energy, green jobs and preliminary symptom guidance.">
-  <title>ImpactHub | SDG 3 &amp; 8</title>
+  <meta name="description" content="A privacy-conscious preliminary symptom assessment and public health information platform.">
+  <title>ImpactHub — Symptom Assessment</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
-    <button class="brand" type="button" data-page="overview" aria-label="Go to overview">
+    <button class="brand" type="button" data-page="overview" aria-label="ImpactHub overview">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32"><path d="M16 3v26M3 16h26M6.8 6.8l18.4 18.4M25.2 6.8 6.8 25.2"/><circle cx="16" cy="16" r="5"/></svg>
+        <svg viewBox="0 0 32 32"><path d="M16 5v22M5 16h22"/><circle cx="16" cy="16" r="5"/></svg>
       </span>
-      <span><strong>ImpactHub</strong><small>Public impact platform</small></span>
+      <span><strong>ImpactHub</strong><small>Health guidance</small></span>
     </button>
-
     <nav aria-label="Main navigation">
-      <p class="nav-label">Workspace</p>
+      <p class="nav-label">Navigation</p>
       <button class="nav-item active" type="button" data-page="overview">
         <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
         <span>Overview</span>
       </button>
+      <button class="nav-item" type="button" data-page="assessment">
+        <svg viewBox="0 0 24 24"><path d="M9 3h6v4H9zM6 5H4v16h16V5h-2M8 12h8M8 16h5"/></svg>
+        <span>Symptom Assessment</span>
+      </button>
       <button class="nav-item" type="button" data-page="energy">
         <svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2H11L10 22l8.5-12.2H12z"/></svg>
-        <span>Clean Energy &amp; Jobs</span>
+        <span>Clean Energy</span>
       </button>
-      <button class="nav-item" type="button" data-page="health">
-        <svg viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6.2-8 11-8 11z"/><path d="M8.5 12h2l1-2.5 1.5 5 1-2.5h2"/></svg>
-        <span>Symptom Checker</span>
-      </button>
-      <button class="nav-item" type="button" data-page="impact">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
-        <span>Project Impact</span>
+      <button class="nav-item" type="button" data-page="information">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <span>Healthcare Information</span>
       </button>
       <button class="nav-item" type="button" data-page="about">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
-        <span>About the Project</span>
+        <svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M8 20v-7h8v7"/></svg>
+        <span>About</span>
       </button>
     </nav>
-
-    <div class="sdg-links">
-      <p class="nav-label">UN goals</p>
-      <button type="button" data-page="energy"><span class="sdg-badge sdg8">8</span><span>Decent work</span></button>
-      <button type="button" data-page="health"><span class="sdg-badge sdg3">3</span><span>Good health</span></button>
+    <div class="sidebar-safety">
+      <span class="safety-dot"></span>
+      <p><strong>In an emergency</strong><br>Call local emergency services.</p>
     </div>
   </aside>
 
   <main class="main-shell">
     <header class="topbar">
-      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="breadcrumb"><span id="breadcrumbParent">Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
-      <div class="top-actions">
-        <span class="privacy-note"><span class="status-dot"></span>Browser-based</span>
-      </div>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="breadcrumb"><span id="breadcrumbParent">Home</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+      <span class="privacy-indicator"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg>Private in this browser</span>
     </header>
 
     <div class="content">
       <section class="page active" id="page-overview" data-title="Overview">
-        <div class="page-heading">
-          <div>
-            <p class="eyebrow">PUBLIC-IMPACT PLATFORM</p>
-            <h1>Clear information for better decisions</h1>
-            <p>Explore renewable energy employment and receive educational symptom guidance through two independent, client-side tools.</p>
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">PRELIMINARY HEALTH GUIDANCE</p>
+            <h1>Understand your symptoms.<br>Know your next step.</h1>
+            <p class="hero-lead">Answer a few structured questions about how you are feeling and receive preliminary guidance on appropriate next steps.</p>
+            <div class="hero-actions">
+              <button type="button" class="primary-button" data-page="assessment">Start symptom assessment <span>→</span></button>
+              <button type="button" class="secondary-button" data-page="information">How it works</button>
+            </div>
+            <div class="hero-safety">
+              <svg viewBox="0 0 24 24"><path d="M12 3 3 21h18zM12 9v5M12 17v.5"/></svg>
+              <p><strong>Medical safety notice</strong><br>This tool does not diagnose medical conditions. If you think you may be experiencing a medical emergency, seek immediate medical assistance rather than waiting to complete this assessment.</p>
+            </div>
           </div>
-          <div class="goal-pills"><span class="goal sdg8">SDG 8</span><span class="goal sdg3">SDG 3</span></div>
-        </div>
-
-        <div class="overview-grid">
-          <article class="module-card energy-card">
-            <div class="module-card-head"><span class="module-icon bolt">8</span><span class="demo-tag">DEMO DATA</span></div>
-            <p class="card-kicker">Clean energy &amp; jobs</p>
-            <h2>Renewable energy<br>at a glance</h2>
-            <p>Compare monthly generation, sector employment and estimated emissions avoided.</p>
-            <div class="mini-stats">
-              <div><strong id="overviewEnergy">124.8</strong><span>GWh generated</span></div>
-              <div><strong id="overviewJobs">2,410</strong><span>green jobs</span></div>
-            </div>
-            <button class="primary-button" type="button" data-page="energy">Open energy dashboard <span>→</span></button>
-          </article>
-
-          <article class="module-card health-card">
-            <div class="module-card-head"><span class="module-icon health">3</span><span class="local-tag">LOCAL ONLY</span></div>
-            <p class="card-kicker">Symptom guidance</p>
-            <h2>Understand which next step may be appropriate</h2>
-            <p>Select symptoms, severity and duration for preliminary, clearly labelled guidance.</p>
-            <div class="health-points">
-              <span><i>1</i>Select symptoms</span>
-              <span><i>2</i>Share severity</span>
-              <span><i>3</i>Review guidance</span>
-            </div>
-            <button class="secondary-button" type="button" data-page="health">Check symptoms <span>→</span></button>
-          </article>
-        </div>
-
-        <div class="overview-bottom">
-          <article>
-            <p class="eyebrow">WHY IT MATTERS</p>
-            <h3>One platform, two public-interest questions</h3>
-          </article>
-          <p><strong>Economic growth:</strong> clean energy expansion is linked to skilled employment and lower emissions.</p>
-          <p><strong>Human well-being:</strong> early guidance can help people recognise warning signs and seek timely care.</p>
-        </div>
-      </section>
-
-      <section class="page" id="page-energy" data-title="Clean Energy &amp; Jobs">
-        <div class="page-heading energy-heading">
-          <div><p class="eyebrow">SDG 8 · ECONOMIC GROWTH</p><h1>Clean Energy &amp; Green Jobs</h1><p>Interactive sample dataset for planning and education. Figures are illustrative, not live government statistics.</p></div>
-          <div class="sector-filter" role="group" aria-label="Filter renewable energy sector">
-            <button type="button" class="active" data-sector="all">All sectors</button>
-            <button type="button" data-sector="solar">Solar</button>
-            <button type="button" data-sector="wind">Wind</button>
-            <button type="button" data-sector="hydro">Hydro</button>
-          </div>
-        </div>
-
-        <div class="kpi-grid">
-          <article class="kpi"><span>Total renewable energy</span><strong id="kpiEnergy">124.8 GWh</strong><small>Monthly output across sectors</small></article>
-          <article class="kpi"><span>Leading contribution</span><strong id="kpiContribution">Solar 42%</strong><small>Share of generation</small></article>
-          <article class="kpi"><span>CO<sub>2</sub> avoided</span><strong id="kpiCo2">54.9 kt</strong><small>Estimated emissions reduction</small></article>
-          <article class="kpi"><span>Green jobs</span><strong id="kpiJobs">2,410</strong><small>Estimated workforce supported</small></article>
-        </div>
-
-        <div class="dashboard-grid">
-          <article class="panel generation-panel">
-            <div class="panel-head"><div><p class="eyebrow">ENERGY ANALYSIS</p><h2>Monthly generation</h2></div><span class="unit">GWh</span></div>
-            <div class="legend" id="energyLegend"></div>
-            <div class="chart-wrap"><canvas id="energyChart" role="img" aria-label="Monthly renewable energy generation chart"></canvas></div>
-          </article>
-
-          <article class="panel jobs-panel">
-            <div class="panel-head"><div><p class="eyebrow">WORKFORCE</p><h2>Employment by sector</h2></div></div>
-            <div class="bar-chart" id="jobsChart" aria-label="Employment by renewable energy sector"></div>
-            <div class="career-list" id="careerList"></div>
-          </article>
-        </div>
-
-        <div class="dashboard-grid lower-grid">
-          <article class="panel">
-            <div class="panel-head"><div><p class="eyebrow">ENVIRONMENTAL IMPACT</p><h2>Estimated CO<sub>2</sub> avoided</h2></div></div>
-            <div class="impact-content"><div class="impact-ring" id="impactRing"><strong id="impactValue">54.9</strong><span>kt CO<sub>2</sub></span></div><div><h3 id="impactTitle">Combined sector impact</h3><p id="impactExplanation">Estimated from the demo generation values using an illustrative avoided-emissions factor.</p></div></div>
-          </article>
-          <article class="panel insights-panel">
-            <div class="panel-head"><div><p class="eyebrow">INTERPRETATION</p><h2>What the data tells us</h2></div></div>
-            <div id="insights" class="insights"></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="page" id="page-health" data-title="Symptom Checker">
-        <div class="page-heading">
-          <div><p class="eyebrow">SDG 3 · GOOD HEALTH &amp; WELL-BEING</p><h1>Patient Symptom Checker</h1><p>Preliminary educational guidance—not a diagnosis or a substitute for professional medical care.</p></div>
-        </div>
-
-        <div class="health-layout">
-          <form class="health-form" id="symptomForm" novalidate>
-            <div class="form-section">
-              <div class="section-number">1</div><div><h2>Patient information</h2><p>Optional details only</p></div>
-            </div>
-            <fieldset>
-              <legend>Age range</legend>
-              <div class="choice-grid age-grid">
-                <label><input type="radio" name="age" value="under18"><span>Under 18</span></label>
-                <label><input type="radio" name="age" value="18-39"><span>18–39</span></label>
-                <label><input type="radio" name="age" value="40-64"><span>40–64</span></label>
-                <label><input type="radio" name="age" value="65plus"><span>65+</span></label>
-              </div>
-            </fieldset>
-
-            <div class="form-section"><div class="section-number">2</div><div><h2>Select symptoms</h2><p>Choose every symptom that applies</p></div></div>
-            <fieldset>
-              <legend class="sr-only">Symptoms</legend>
-              <div class="choice-grid symptom-grid" id="symptomChoices">
-                <label><input type="checkbox" name="symptom" value="Fever"><span>Fever</span></label>
-                <label><input type="checkbox" name="symptom" value="Cough"><span>Cough</span></label>
-                <label><input type="checkbox" name="symptom" value="Headache"><span>Headache</span></label>
-                <label><input type="checkbox" name="symptom" value="Sore throat"><span>Sore throat</span></label>
-                <label><input type="checkbox" name="symptom" value="Fatigue"><span>Fatigue</span></label>
-                <label><input type="checkbox" name="symptom" value="Nausea"><span>Nausea</span></label>
-                <label><input type="checkbox" name="symptom" value="Dizziness"><span>Dizziness</span></label>
-                <label><input type="checkbox" name="symptom" value="Breathing difficulty"><span>Breathing difficulty</span></label>
-                <label><input type="checkbox" name="symptom" value="Chest pain"><span>Chest pain</span></label>
-              </div>
-              <p class="field-error" id="symptomError"></p>
-            </fieldset>
-
-            <div class="form-section"><div class="section-number">3</div><div><h2>Describe the symptoms</h2><p>This helps provide more appropriate guidance</p></div></div>
-            <div class="form-row">
-              <label>How long?
-                <select id="duration" required>
-                  <option value="">Select duration</option>
-                  <option value="less24">Less than 24 hours</option>
-                  <option value="1-3">1–3 days</option>
-                  <option value="4-7">4–7 days</option>
-                  <option value="over7">More than 7 days</option>
-                </select>
-                <span class="field-error" id="durationError"></span>
-              </label>
-              <label>Severity
-                <select id="severity" required>
-                  <option value="">Select severity</option>
-                  <option value="mild">Mild</option>
-                  <option value="moderate">Moderate</option>
-                  <option value="severe">Severe</option>
-                </select>
-                <span class="field-error" id="severityError"></span>
-              </label>
-            </div>
-            <label class="additional">Additional information <span>Optional</span>
-              <textarea id="additionalInfo" rows="3" placeholder="Examples: symptoms are worsening, or a specific trigger is known"></textarea>
-            </label>
-            <div class="privacy-line"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/></svg><span>Your responses stay in this browser and are not stored or sent anywhere.</span></div>
-            <div class="form-actions"><button type="submit" class="primary-button">Evaluate symptoms</button><button type="reset" class="text-button" id="resetButton">Clear all</button></div>
-          </form>
-
-          <aside class="result-panel" id="resultPanel" aria-live="polite">
-            <div class="result-empty">
-              <div class="result-icon"><svg viewBox="0 0 32 32"><path d="M16 28c7 0 12-5 12-12S23 4 16 4 4 9 4 16s5 12 12 12z"/><path d="M16 9v8l5 3"/></svg></div>
-              <h2>Ready for an assessment</h2>
-              <p>Complete the form to receive educational next-step guidance.</p>
-              <div class="notice"><strong>Important</strong><span>This tool does not diagnose conditions or prescribe medication.</span></div>
-            </div>
+          <aside class="how-preview" aria-label="How the assessment works">
+            <p class="eyebrow">HOW IT WORKS</p>
+            <div class="step-preview"><span>01</span><div><strong>Describe</strong><p>Select symptoms and provide relevant details.</p></div></div>
+            <div class="step-preview"><span>02</span><div><strong>Review</strong><p>Your answers are checked against clearly documented guidance rules.</p></div></div>
+            <div class="step-preview"><span>03</span><div><strong>Understand</strong><p>Receive a summary and recommended next steps.</p></div></div>
           </aside>
         </div>
       </section>
 
-      <section class="page" id="page-impact" data-title="Project Impact">
-        <div class="page-heading"><div><p class="eyebrow">PROJECT OUTCOMES</p><h1>Connecting technology to public impact</h1><p>This project demonstrates how browser-based tools can make useful sustainability and health information easier to understand.</p></div></div>
-        <div class="impact-grid">
-          <article class="impact-card"><span class="goal sdg8">SDG 8</span><h2>Decent Work &amp; Economic Growth</h2><h3>Problem addressed</h3><p>Renewable energy and employment information is often fragmented across static reports.</p><h3>Features implemented</h3><ul><li>Sector filtering and dynamic KPIs</li><li>Generation and employment charts</li><li>Environmental impact estimates</li><li>Calculated project insights</li></ul><h3>Expected social impact</h3><p>Helps students and local planners understand how clean energy growth can support skilled employment.</p></article>
-          <article class="impact-card"><span class="goal sdg3">SDG 3</span><h2>Good Health &amp; Well-being</h2><h3>Problem addressed</h3><p>People may ignore early symptoms or struggle to decide whether professional care is needed.</p><h3>Features implemented</h3><ul><li>Accessible symptom input</li><li>Rule-based, warning-first evaluation</li><li>Clear guidance categories</li><li>Local privacy and reset controls</li></ul><h3>Expected social impact</h3><p>Encourages appropriate monitoring or timely professional consultation without pretending to diagnose.</p></article>
+      <section class="page" id="page-assessment" data-title="Symptom Assessment">
+        <div class="assessment-heading">
+          <div><p class="eyebrow">SYMPTOM ASSESSMENT</p><h1>Tell us how you feel</h1></div>
+          <button type="button" class="text-button" id="resetAssessmentTop">Reset assessment</button>
         </div>
-        <div class="tech-and-limits">
-          <article><p class="eyebrow">IMPLEMENTATION</p><h2>Client-side technology</h2><div class="tech-tags"><span>HTML5</span><span>CSS Grid &amp; Flexbox</span><span>JavaScript</span><span>Canvas charts</span><span>DOM manipulation</span></div></article>
-          <article><p class="eyebrow">LIMITATIONS</p><h2>Responsible use</h2><p>The energy data is illustrative and should not be used for policy decisions. The symptom checker is educational and cannot account for individual medical history or provide diagnosis.</p></article>
+
+        <div class="assessment-progress" aria-label="Assessment progress">
+          <button type="button" class="progress-step active" data-step="1"><span>1</span><div><strong>Patient details</strong><small>Age and context</small></div></button>
+          <button type="button" class="progress-step" data-step="2"><span>2</span><div><strong>Symptoms</strong><small>Select symptoms</small></div></button>
+          <button type="button" class="progress-step" data-step="3"><span>3</span><div><strong>Symptom details</strong><small>Timing and severity</small></div></button>
+          <button type="button" class="progress-step" data-step="4"><span>4</span><div><strong>Review</strong><small>Check and submit</small></div></button>
+        </div>
+
+        <div class="assessment-shell" id="assessmentShell">
+          <form id="assessmentForm" novalidate>
+            <div class="assessment-step active" data-step-panel="1">
+              <div class="section-heading"><span>Step 1 of 4</span><h2>Patient details</h2><p>Provide only the information relevant to this assessment.</p></div>
+              <fieldset class="form-group">
+                <legend>Age range <span class="required">Required</span></legend>
+                <div class="radio-grid age-grid">
+                  <label><input type="radio" name="age" value="Under 18"><span>Under 18</span></label>
+                  <label><input type="radio" name="age" value="18–39"><span>18–39</span></label>
+                  <label><input type="radio" name="age" value="40–64"><span>40–64</span></label>
+                  <label><input type="radio" name="age" value="65 or older"><span>65 or older</span></label>
+                </div>
+                <p class="field-error" id="ageError"></p>
+              </fieldset>
+              <fieldset class="form-group">
+                <legend>Relevant medical history <span class="optional">Optional</span></legend>
+                <p class="field-help">This context may help you prepare for a professional discussion. It is not used to diagnose a condition.</p>
+                <div class="checkbox-grid compact-grid">
+                  <label><input type="checkbox" name="history" value="Heart or blood vessel condition"><span>Heart or blood vessel condition</span></label>
+                  <label><input type="checkbox" name="history" value="Lung or breathing condition"><span>Lung or breathing condition</span></label>
+                  <label><input type="checkbox" name="history" value="Weakened immune system"><span>Weakened immune system</span></label>
+                  <label><input type="checkbox" name="history" value="Other significant condition"><span>Other significant condition</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="form-group" id="pregnancyGroup">
+                <legend>Pregnancy-related context <span class="optional">Optional</span></legend>
+                <div class="radio-grid three-grid">
+                  <label><input type="radio" name="pregnancy" value="Not applicable"><span>Not applicable</span></label>
+                  <label><input type="radio" name="pregnancy" value="Pregnant or could be pregnant"><span>Pregnant or could be pregnant</span></label>
+                  <label><input type="radio" name="pregnancy" value="Prefer not to say"><span>Prefer not to say</span></label>
+                </div>
+              </fieldset>
+              <div class="step-actions"><span></span><button type="button" class="primary-button next-step" data-next="2">Continue to symptoms</button></div>
+            </div>
+
+            <div class="assessment-step" data-step-panel="2">
+              <div class="section-heading"><span>Step 2 of 4</span><h2>Select your symptoms</h2><p>Choose all symptoms that are currently present or have concerned you.</p></div>
+              <div class="symptom-toolbar">
+                <label class="search-field"><span class="sr-only">Search symptoms</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="symptomSearch" type="search" placeholder="Search symptoms"></label>
+                <div class="selected-count"><strong id="selectedCount">0</strong> selected <button type="button" id="clearSymptoms">Clear</button></div>
+              </div>
+              <div class="category-filter" id="categoryFilter" aria-label="Filter symptom categories"></div>
+              <div class="symptom-catalog" id="symptomCatalog"></div>
+              <p class="field-error" id="symptomsError"></p>
+              <div class="selected-summary" id="selectedSummary" aria-live="polite"></div>
+              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="1">Back</button><button type="button" class="primary-button next-step" data-next="3">Continue to details</button></div>
+            </div>
+
+            <div class="assessment-step" data-step-panel="3">
+              <div class="section-heading"><span>Step 3 of 4</span><h2>Symptom details</h2><p>Add information for each selected symptom. You can leave fields open if you are unsure.</p></div>
+              <div id="symptomDetails" class="symptom-details"></div>
+              <label class="additional-field">Anything else we should know? <span>Optional</span><textarea id="additionalInfo" rows="4" placeholder="Describe when symptoms changed, relevant triggers or concerns."></textarea></label>
+              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="2">Back</button><button type="button" class="primary-button next-step" data-next="4">Review answers</button></div>
+            </div>
+
+            <div class="assessment-step" data-step-panel="4">
+              <div class="section-heading"><span>Step 4 of 4</span><h2>Review your answers</h2><p>Check that the information is complete enough before seeing guidance.</p></div>
+              <div class="review-sections" id="reviewSections"></div>
+              <div class="review-safety"><strong>Before you continue</strong><p>This is an educational preliminary guidance tool. It cannot diagnose a condition or replace professional medical advice.</p></div>
+              <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="3">Back</button><button type="button" class="primary-button" id="evaluateButton">Review and continue</button></div>
+            </div>
+          </form>
+
+          <aside class="result-panel" id="resultPanel" aria-live="polite" hidden></aside>
         </div>
       </section>
 
-      <section class="page" id="page-about" data-title="About the Project">
-        <div class="page-heading"><div><p class="eyebrow">ABOUT IMPACTHUB</p><h1>A student-built public-impact project</h1></div></div>
-        <article class="about-panel">
-          <h2>Our purpose</h2>
-          <p>ImpactHub shows how HTML5, CSS3 and JavaScript can turn the Sustainable Development Goals into practical, understandable browser experiences.</p>
-          <div class="about-values"><div><strong>Accessible</strong><span>Clear language and keyboard-friendly controls</span></div><div><strong>Transparent</strong><span>Sample data and limitations are identified</span></div><div><strong>Local</strong><span>No health information leaves the browser</span></div></div>
-        </article>
+      <section class="page" id="page-energy" data-title="Clean Energy">
+        <div class="page-heading"><div><p class="eyebrow">CLEAN ENERGY INSIGHTS</p><h1>Renewable energy and green employment</h1><p>Explore illustrative sector data. This information is not live government data.</p></div><div class="sector-filter" role="group" aria-label="Renewable sector filter"><button type="button" class="active" data-sector="all">All sectors</button><button type="button" data-sector="solar">Solar</button><button type="button" data-sector="wind">Wind</button><button type="button" data-sector="hydro">Hydro</button></div></div>
+        <div class="kpi-grid">
+          <article class="kpi"><span>Total renewable energy</span><strong id="kpiEnergy">287.2 GWh</strong><small>Illustrative annual generation</small></article>
+          <article class="kpi"><span>Leading contribution</span><strong id="kpiContribution">Solar 42%</strong><small>Share of generation</small></article>
+          <article class="kpi"><span>CO<sub>2</sub> avoided</span><strong id="kpiCo2">126.4 kt</strong><small>Illustrative estimate</small></article>
+          <article class="kpi"><span>Green jobs</span><strong id="kpiJobs">2,410</strong><small>Illustrative workforce</small></article>
+        </div>
+        <div class="energy-grid">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">MONTHLY GENERATION</p><h2>Energy production</h2></div><span class="unit">GWh</span></div><div class="legend" id="energyLegend"></div><div class="chart-wrap"><canvas id="energyChart" role="img" aria-label="Monthly renewable energy generation chart"></canvas></div></article>
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">WORKFORCE</p><h2>Employment by sector</h2></div></div><div class="bar-chart" id="jobsChart"></div><div class="career-list" id="careerList"></div></article>
+        </div>
+        <div class="energy-grid lower"><article class="panel"><div class="panel-head"><div><p class="eyebrow">ENVIRONMENTAL ESTIMATE</p><h2>CO<sub>2</sub> emissions avoided</h2></div></div><div class="impact-content"><div class="impact-ring" id="impactRing"><strong id="impactValue">126.4</strong><span>kt CO<sub>2</sub></span></div><p id="impactExplanation">Estimated from illustrative generation values using sector-specific avoided-emissions factors.</p></div></article><article class="panel"><div class="panel-head"><div><p class="eyebrow">INTERPRETATION</p><h2>What the data tells us</h2></div></div><div id="insights" class="insights"></div></article></div>
+      </section>
+
+      <section class="page" id="page-information" data-title="Healthcare Information">
+        <div class="page-heading"><div><p class="eyebrow">HEALTHCARE INFORMATION</p><h1>How this assessment works</h1></div></div>
+        <div class="information-grid">
+          <article><h2>What information to provide</h2><p>Answer the age-range question and select the symptoms that apply. Add timing, severity and progression details if you know them. Optional context is not required.</p></article>
+          <article><h2>Guidance categories</h2><div class="category-note"><span class="status-dot general"></span><div><strong>General guidance</strong><p>Focuses on monitoring, basic self-care and knowing when to seek advice.</p></div></div><div class="category-note"><span class="status-dot consultation"></span><div><strong>Professional medical consultation</strong><p>May benefit from assessment by a qualified healthcare professional.</p></div></div><div class="category-note"><span class="status-dot urgent"></span><div><strong>Urgent medical attention</strong><p>Potential warning signs require immediate medical assistance.</p></div></div></article>
+          <article><h2>Why this cannot diagnose</h2><p>Symptoms overlap across many conditions and important details may be missing. This application has not been clinically validated and cannot confirm a diagnosis or replace professional judgment.</p></article>
+          <article><h2>Privacy</h2><p>Your selections remain in the browser and are not sent to an API or stored in a database. The page may retain answers only while it is open. Resetting clears the form and result.</p></article>
+          <article><h2>When not to rely on this tool</h2><p>Do not delay emergency care for severe chest discomfort, serious breathing difficulty, fainting, confusion or other sudden concerning symptoms. This tool also may not safely account for every individual medical situation.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-about" data-title="About">
+        <div class="page-heading"><div><p class="eyebrow">ABOUT</p><h1>Designed for clarity and responsible use</h1></div></div>
+        <article class="about-panel"><h2>ImpactHub</h2><p>ImpactHub is a browser-based educational project that combines structured preliminary symptom guidance with clean-energy information. It uses HTML, CSS and JavaScript without an account, database or external health API.</p><div class="about-values"><div><strong>Privacy conscious</strong><span>Assessment details stay in the current browser session.</span></div><div><strong>Transparent</strong><span>Guidance rules and limitations are documented.</span></div><div><strong>Accessible</strong><span>Keyboard-friendly controls and clear status language.</span></div></div></article>
       </section>
     </div>
-
-    <footer><span>ImpactHub · Educational public-impact project</span><span>HTML5 · CSS3 · JavaScript</span></footer>
+    <footer><span>ImpactHub · Educational guidance only</span><span>Local browser application</span></footer>
   </main>
   <script src="app.js"></script>
 </body>
