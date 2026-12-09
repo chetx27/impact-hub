@@ -91,10 +91,10 @@
         <div class="assessment-shell" id="assessmentShell">
           <form id="assessmentForm" novalidate>
             <div class="assessment-step active" data-step-panel="1">
-              <div class="section-heading"><span>Step 1 of 3</span><h2>Select your symptoms</h2><p>Choose all symptoms that apply. Search or open a category to begin.</p></div>
+              <div class="section-heading"><span>Step 1 of 3</span><h2>What are you feeling?</h2><p>Select up to 4 symptoms. Choose only the ones you are experiencing now.</p></div>
               <div class="symptom-toolbar">
                 <label class="search-field"><span class="sr-only">Search symptoms</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="symptomSearch" type="search" placeholder="Search symptoms"></label>
-                <div class="selected-count"><strong id="selectedCount">0</strong> selected <button type="button" id="clearSymptoms">Clear</button></div>
+                <div class="selected-count"><strong id="selectedCount">0/4</strong> selected <button type="button" id="clearSymptoms">Clear</button></div>
               </div>
               <div class="category-filter" id="categoryFilter" aria-label="Filter symptom categories"></div>
               <div class="symptom-catalog" id="symptomCatalog"></div>
@@ -104,7 +104,7 @@
             </div>
 
             <div class="assessment-step" data-step-panel="2">
-              <div class="section-heading"><span>Step 2 of 3</span><h2>Quick symptom details</h2><p>Answer only the questions you can. This takes less than a minute.</p></div>
+              <div class="section-heading"><span>Step 2 of 3</span><h2>A few quick details</h2><p>Choose how long the symptoms have been present, then set severity for each one.</p></div>
               <div id="symptomDetails" class="symptom-details"></div>
               <label class="additional-field">Anything else you want to add? <span>Optional</span><textarea id="additionalInfo" rows="3" placeholder="For example, whether symptoms are worsening."></textarea></label>
               <div class="step-actions"><button type="button" class="secondary-button previous-step" data-prev="1">Back</button><button type="button" class="primary-button next-step" data-next="3">Review answers</button></div>
@@ -140,7 +140,7 @@
       <section class="page" id="page-information" data-title="Healthcare Information">
         <div class="page-heading"><div><p class="eyebrow">HEALTHCARE INFORMATION</p><h1>How this assessment works</h1></div></div>
         <div class="information-grid">
-          <article><h2>What information to provide</h2><p>Answer the age-range question and select the symptoms that apply. Add timing, severity and progression details if you know them. Optional context is not required.</p></article>
+          <article><h2>What information to provide</h2><p>Select up to four symptoms, share how long they have been present and rate each symptom's severity. You can also describe whether they are improving or getting worse.</p></article>
           <article><h2>Guidance categories</h2><div class="category-note"><span class="status-dot general"></span><div><strong>General guidance</strong><p>Focuses on monitoring, basic self-care and knowing when to seek advice.</p></div></div><div class="category-note"><span class="status-dot consultation"></span><div><strong>Professional medical consultation</strong><p>May benefit from assessment by a qualified healthcare professional.</p></div></div><div class="category-note"><span class="status-dot urgent"></span><div><strong>Urgent medical attention</strong><p>Potential warning signs require immediate medical assistance.</p></div></div></article>
           <article><h2>Why this cannot diagnose</h2><p>Symptoms overlap across many conditions and important details may be missing. This application has not been clinically validated and cannot confirm a diagnosis or replace professional judgment.</p></article>
           <article><h2>Privacy</h2><p>Your selections remain in the browser and are not sent to an API or stored in a database. The page may retain answers only while it is open. Resetting clears the form and result.</p></article>

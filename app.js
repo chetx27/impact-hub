@@ -4,32 +4,9 @@
 */
 
 const symptomCatalog = [
-  { category: "General symptoms", items: [
-    ["Fever","Fever"], ["Fatigue","Fatigue"], ["Weakness","Weakness"], ["Chills","Chills"],
-    ["Body aches","Body aches"], ["Loss of appetite","Loss of appetite"]
-  ]},
-  { category: "Respiratory symptoms", items: [
-    ["Cough","Cough"], ["Sore throat","Sore throat"], ["Nasal congestion","Nasal congestion"],
-    ["Runny nose","Runny nose"], ["Shortness of breath","Shortness of breath"], ["Wheezing","Wheezing"]
-  ]},
-  { category: "Head and neurological", items: [
-    ["Headache","Headache"], ["Dizziness","Dizziness"], ["Light-headedness","Light-headedness"],
-    ["Visual disturbances","Visual disturbances"], ["Confusion","Confusion"]
-  ]},
-  { category: "Digestive symptoms", items: [
-    ["Nausea","Nausea"], ["Vomiting","Vomiting"], ["Diarrhoea","Diarrhoea"],
-    ["Abdominal discomfort","Abdominal discomfort"]
-  ]},
-  { category: "Cardiovascular symptoms", items: [
-    ["Chest discomfort","Chest discomfort"], ["Palpitations","Palpitations"], ["Fainting","Fainting"],
-    ["Swelling in the legs","Swelling in the legs"]
-  ]},
-  { category: "Skin symptoms", items: [
-    ["Rash","Rash"], ["Itching","Itching"], ["Swelling","Swelling"], ["Skin irritation","Skin irritation"]
-  ]},
-  { category: "Other", items: [
-    ["Joint discomfort","Joint discomfort"], ["Back discomfort","Back discomfort"], ["Muscle pain","Muscle pain"]
-  ]}
+  { category: "General", items: ["Fever", "Cough", "Sore throat", "Fatigue"] },
+  { category: "Head & stomach", items: ["Headache", "Dizziness", "Nausea"] },
+  { category: "Warning signs", items: ["Breathing difficulty", "Chest pain"] }
 ];
 
 /*
@@ -40,11 +17,6 @@ const symptomCatalog = [
   - Unclear or unsupported information should be handled conservatively.
   No external or internal clinical source is claimed in this application.
 */
-const safetyRules = [
-  { symptoms: ["Chest discomfort", "Fainting", "Confusion"], label: "Potential emergency warning sign" },
-  { symptoms: ["Shortness of breath"], detailName: "breathingEmergency", detailValue: "yes", label: "Serious breathing warning sign" }
-];
-
 const state = {
   step: 1,
   category: "All",
@@ -78,8 +50,8 @@ function setStep(step) {
     button.classList.toggle("active", value === step);
     button.classList.toggle("complete", value < step);
   });
-  if (step === 3) renderSymptomDetails();
-  if (step === 4) renderReview();
+  if (step === 2) renderSymptomDetails();
+  if (step === 3) renderReview();
   document.querySelector(".assessment-heading").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
@@ -90,6 +62,7 @@ document.querySelectorAll(".progress-step").forEach(button => button.addEventLis
 document.querySelectorAll(".next-step").forEach(button => button.addEventListener("click", () => {
   const next = Number(button.dataset.next);
   if (next === 2 && !validateSymptomSelection()) return;
+  if (next === 3 && !validateQuickDetails()) return;
   setStep(next);
 }));
 document.querySelectorAll(".previous-step").forEach(button => button.addEventListener("click", () => setStep(Number(button.dataset.prev))));
@@ -99,23 +72,32 @@ function validateSymptomSelection() {
   return state.selected.size > 0;
 }
 
+function validateQuickDetails() {
+  const duration = document.querySelector('[name="duration"]')?.value || "";
+  const severities = [...document.querySelectorAll(".severity-list select")].map(select => select.value);
+  const error = document.getElementById("detailsError");
+  const valid = Boolean(duration && severities.length && severities.every(Boolean));
+  error.textContent = valid ? "" : "Choose a duration and severity for each symptom, or select “Not sure”.";
+  return valid;
+}
+
 function renderCatalog() {
   const search = document.getElementById("symptomSearch").value.trim().toLowerCase();
   const catalog = document.getElementById("symptomCatalog");
   catalog.replaceChildren();
   symptomCatalog.forEach((group, groupIndex) => {
     if (state.category !== "All" && state.category !== group.category) return;
-    const matches = group.items.filter(([name]) => name.toLowerCase().includes(search));
+    const matches = group.items.filter(name => name.toLowerCase().includes(search));
     if (!matches.length) return;
     const details = document.createElement("details");
     details.className = "symptom-category";
-    details.open = state.category === group.category || !search ? false : true;
+    details.open = state.category === group.category || Boolean(search) || groupIndex === 0;
     const summary = document.createElement("summary");
     summary.textContent = group.category;
     details.append(summary);
     const options = document.createElement("div");
     options.className = "symptom-options";
-    matches.forEach(([name]) => {
+    matches.forEach(name => {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "checkbox";
@@ -123,6 +105,11 @@ function renderCatalog() {
       input.value = name;
       input.checked = state.selected.has(name);
       input.addEventListener("change", () => {
+        if (input.checked && state.selected.size >= 4) {
+          input.checked = false;
+          document.getElementById("symptomsError").textContent = "Choose up to 4 symptoms so the assessment stays focused.";
+          return;
+        }
         input.checked ? state.selected.add(name) : state.selected.delete(name);
         updateSymptomSelection();
       });
@@ -134,12 +121,19 @@ function renderCatalog() {
     details.append(options);
     catalog.append(details);
   });
+  if (!catalog.children.length) {
+    const empty = document.createElement("p");
+    empty.className = "field-help";
+    empty.textContent = "No matching symptoms. Try a shorter search.";
+    catalog.append(empty);
+  }
 }
 
 function updateSymptomSelection() {
-  document.getElementById("selectedCount").textContent = state.selected.size;
+  document.getElementById("symptomsError").textContent = "";
+  document.getElementById("selectedCount").textContent = `${state.selected.size}/4`;
   const summary = document.getElementById("selectedSummary");
-  summary.textContent = state.selected.size ? `Selected: ${Array.from(state.selected).join(", ")}` : "No symptoms selected.";
+  summary.textContent = state.selected.size ? `Selected: ${Array.from(state.selected).join(", ")}` : "Choose 1–4 symptoms to continue.";
   [...document.querySelectorAll('input[name="symptom"]')].forEach(input => input.checked = state.selected.has(input.value));
   if (state.selected.size) document.getElementById("symptomsError").textContent = "";
 }
@@ -192,23 +186,35 @@ function renderSymptomDetails() {
     container.textContent = "No symptoms selected.";
     return;
   }
-  const firstName = Array.from(state.selected)[0];
-  const previous = state.details[firstName] || {};
+  const previous = state.details[Array.from(state.selected)[0]] || {};
   const card = document.createElement("section");
   card.className = "symptom-detail-card";
   const title = document.createElement("h3");
-  title.textContent = "How are the symptoms?";
+  title.textContent = `About ${state.selected.size === 1 ? "this symptom" : "these symptoms"}`;
   card.append(title);
   const grid = document.createElement("div");
   grid.className = "detail-grid";
   grid.append(
-    makeSelect("How long?", "duration", ["","Less than 24 hours","1–3 days","4–7 days","More than 7 days","It comes and goes"], previous.duration),
-    makeSelect("How severe?", "severity", ["","Mild","Moderate","Severe"], previous.severity),
-    makeSelect("Are they changing?", "progression", ["","Improving","Worsening","Unchanged","Unsure"], previous.progression)
+    makeSelect("How long have they been present?", "duration", ["","Less than a day","1–3 days","4–7 days","More than 7 days","Not sure"], previous.duration),
+    makeSelect("Are they changing overall?", "progression", ["","Improving","Worsening","About the same","Not sure"], previous.progression)
   );
   card.append(grid);
 
-  if (state.selected.has("Shortness of breath")) {
+  const severityList = document.createElement("div");
+  severityList.className = "severity-list";
+  state.selected.forEach(name => {
+    const row = document.createElement("div");
+    row.className = "severity-row";
+    const symptom = document.createElement("strong");
+    symptom.textContent = name;
+    const severity = makeSelect("Severity", "severity", ["","Mild","Moderate","Severe","Not sure"], state.details[name]?.severity || "");
+    severity.querySelector("select").dataset.symptom = name;
+    row.append(symptom, severity);
+    severityList.append(row);
+  });
+  card.append(severityList);
+
+  if (state.selected.has("Breathing difficulty")) {
     const alert = document.createElement("label");
     alert.className = "breathing-alert";
     const check = document.createElement("input");
@@ -216,22 +222,30 @@ function renderSymptomDetails() {
     check.name = "breathingEmergency";
     check.checked = previous.breathingEmergency === "yes";
     alert.append(check);
-    alert.append(document.createTextNode(" The breathing difficulty is sudden, severe or rapidly worsening."));
+    alert.append(document.createTextNode(" This is sudden, severe or rapidly worsening."));
     card.append(alert);
   }
   card.addEventListener("change", () => collectSharedDetails(card));
   container.append(card);
   collectSharedDetails(card);
+  const error = document.createElement("p");
+  error.className = "field-error";
+  error.id = "detailsError";
+  container.append(error);
 }
 
 function collectSharedDetails(card) {
-  const detail = {
+  const shared = {
     duration: card.querySelector('[name="duration"]')?.value || "",
     progression: card.querySelector('[name="progression"]')?.value || "",
-    severity: card.querySelector('[name="severity"]')?.value || "",
     breathingEmergency: card.querySelector('[name="breathingEmergency"]')?.checked ? "yes" : ""
   };
-  state.selected.forEach(name => { state.details[name] = { ...detail }; });
+  state.selected.forEach(name => {
+    state.details[name] = {
+      ...shared,
+      severity: card.querySelector(`[name="severity"][data-symptom="${CSS.escape(name)}"]`)?.value || ""
+    };
+  });
 }
 
 function renderReview() {
@@ -261,9 +275,11 @@ function evaluateAssessment() {
   const emergencyReasons = [];
 
   symptoms.forEach(name => {
-    if (["Chest discomfort","Fainting","Confusion"].includes(name)) emergencyReasons.push(`${name} is a potential emergency warning sign.`);
+    if (name === "Chest pain") emergencyReasons.push("Chest pain was selected as a potential warning sign.");
   });
-  if (details["Shortness of breath"]?.breathingEmergency === "yes") emergencyReasons.push("Sudden, severe or rapidly worsening shortness of breath was reported.");
+  if (details["Breathing difficulty"]?.breathingEmergency === "yes" || (symptoms.includes("Breathing difficulty") && details["Breathing difficulty"]?.severity === "Severe")) {
+    emergencyReasons.push("Sudden, severe or rapidly worsening breathing difficulty was reported.");
+  }
 
   let category, title, explanation, nextSteps, why;
   if (emergencyReasons.length) {
@@ -281,7 +297,12 @@ function evaluateAssessment() {
     const severe = symptoms.some(name => details[name]?.severity === "Severe");
     const prolonged = symptoms.some(name => ["More than 7 days","4–7 days"].includes(details[name]?.duration));
     const worsening = symptoms.some(name => details[name]?.progression === "Worsening");
-    const uncertain = symptoms.some(name => !details[name]?.duration && !details[name]?.severity);
+    const uncertain = symptoms.some(name =>
+      !details[name]?.duration ||
+      !details[name]?.severity ||
+      details[name]?.duration === "Not sure" ||
+      details[name]?.severity === "Not sure"
+    );
 
     if (severe || prolonged || worsening || uncertain) {
       category = "consultation";
